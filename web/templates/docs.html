@@ -4,6 +4,129 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hack Club Geocoder</title>
+    <meta name="description" content="Hack Club Geocoder is a free HTTP API that turns addresses into coordinates and IP addresses into locations, with intelligent caching and standardized JSON responses.">
+    <link rel="canonical" href="https://geocoder.hackclub.com/">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "@id": "https://geocoder.hackclub.com/#software",
+          "name": "Hack Club Geocoder",
+          "alternateName": "Hack Club Geocoding and IP Geolocation API",
+          "description": "A geocoding and IP geolocation API service with intelligent caching and consistent response formats. Built for Hack Club projects that need reliable location data.",
+          "url": "https://geocoder.hackclub.com/",
+          "applicationCategory": "DeveloperApplication",
+          "applicationSubCategory": "Geocoding and IP Geolocation API",
+          "operatingSystem": "Any (HTTP JSON API)",
+          "inLanguage": "en",
+          "isAccessibleForFree": true,
+          "license": "https://github.com/hackclub/geocoder/blob/main/LICENSE",
+          "sameAs": "https://github.com/hackclub/geocoder",
+          "softwareHelp": {
+            "@type": "CreativeWork",
+            "name": "Hack Club Geocoder API documentation",
+            "url": "https://geocoder.hackclub.com/"
+          },
+          "featureList": [
+            "Forward geocoding of freeform addresses (GET /v1/geocode)",
+            "Forward geocoding of structured address components (GET /v1/geocode_structured)",
+            "Reverse geocoding of coordinates to addresses (GET /v1/reverse_geocode)",
+            "IP geolocation (GET /v1/geoip)",
+            "Public health check endpoint (GET /health)",
+            "Intelligent caching for fast response times",
+            "API key authentication and per-key rate limiting",
+            "Standardized JSON responses with separated lat/lng coordinates",
+            "Complete raw backend responses preserved for advanced use cases"
+          ],
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "description": "Free to use. Request an API key from a Hack Club HQ staff member.",
+            "seller": {
+              "@id": "https://hackclub.com/#organization"
+            }
+          },
+          "provider": {
+            "@id": "https://hackclub.com/#organization"
+          },
+          "publisher": {
+            "@id": "https://hackclub.com/#organization"
+          },
+          "author": {
+            "@id": "https://hackclub.com/#organization"
+          },
+          "maintainer": {
+            "@id": "https://hackclub.com/#organization"
+          }
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://hackclub.com/#organization",
+          "name": "Hack Club",
+          "legalName": "The Hack Foundation",
+          "description": "Hack Club is the world\u0027s largest nonprofit movement of teenagers making cool projects.",
+          "url": "https://hackclub.com",
+          "logo": "https://assets.hackclub.com/flag-standalone.png",
+          "email": "team@hackclub.com",
+          "telephone": "+1-855-625-4225",
+          "taxID": "81-2908499",
+          "nonprofitStatus": "https://schema.org/Nonprofit501c3",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "212 Battery St",
+            "addressLocality": "Burlington",
+            "addressRegion": "VT",
+            "postalCode": "05401",
+            "addressCountry": "US"
+          },
+          "contactPoint": [
+            {
+              "@type": "ContactPoint",
+              "contactType": "general inquiries",
+              "email": "team@hackclub.com",
+              "telephone": "+1-855-625-4225",
+              "areaServed": "Worldwide",
+              "availableLanguage": "English"
+            },
+            {
+              "@type": "ContactPoint",
+              "contactType": "technical support",
+              "email": "team@hackclub.com",
+              "url": "https://github.com/hackclub/geocoder/issues",
+              "areaServed": "Worldwide",
+              "availableLanguage": "English"
+            }
+          ],
+          "sameAs": [
+            "https://twitter.com/hackclub",
+            "https://github.com/hackclub",
+            "https://www.youtube.com/c/HackClubHQ",
+            "https://www.instagram.com/starthackclub",
+            "https://en.wikipedia.org/wiki/Hack_Club",
+            "https://www.wikidata.org/wiki/Q98127305"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://geocoder.hackclub.com/#website",
+          "name": "Hack Club Geocoder",
+          "url": "https://geocoder.hackclub.com/",
+          "description": "Documentation and service homepage for the Hack Club Geocoder API.",
+          "inLanguage": "en",
+          "about": {
+            "@id": "https://geocoder.hackclub.com/#software"
+          },
+          "publisher": {
+            "@id": "https://hackclub.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;

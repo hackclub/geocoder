@@ -79,6 +79,17 @@ make docker-up                       # Full production Docker setup
 - `migrations/` - Database migration files
 - `web/` - Admin dashboard frontend
 
+### Homepage structured data
+`web/templates/docs.html` is the public homepage (`GET /`). Its `<head>` carries a
+static `application/ld+json` block describing the service (`SoftwareApplication`),
+Hack Club (`Organization`, sharing the `https://hackclub.com/#organization` `@id`
+used on hackclub.com), and the site (`WebSite`), so agents can parse the service
+identity and Hack Club's contact details programmatically.
+
+Keep the JSON-LD in sync when endpoints, pricing, or contact details change.
+`internal/api/structured_data_test.go` renders the homepage and asserts the block
+parses and carries the required fields.
+
 ## API Endpoints
 - `GET /` - API documentation (no auth required)
 - `GET /v1/geocode?address={address}&key={api_key}` - Geocode address
