@@ -103,6 +103,12 @@ func main() {
 	// Test interface for map functionality
 	router.HandleFunc("/test", handlers.HandleTestMap).Methods("GET")
 
+	// Machine-readable service descriptions (no auth required). These accept
+	// HEAD as well as GET because crawlers routinely probe them with HEAD.
+	router.HandleFunc("/robots.txt", handlers.HandleRobotsTxt).Methods("GET", "HEAD")
+	router.HandleFunc("/llms.txt", handlers.HandleLLMsTxt).Methods("GET", "HEAD")
+	router.HandleFunc("/openapi.json", handlers.HandleOpenAPISpec).Methods("GET", "HEAD")
+
 	// Catch-all for API version routes only
 	router.PathPrefix("/v").HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		handlers := api.NewHandlers(db, geocodeClient, geoipClient, cacheService)

@@ -1,0 +1,22 @@
+# robots.txt for https://geocoder.hackclub.com
+# Hack Club Geocoder - geocoding and IP geolocation API
+#
+# Machine-readable descriptions of this service:
+#   https://geocoder.hackclub.com/llms.txt
+#   https://geocoder.hackclub.com/openapi.json
+#
+# The homepage also carries JSON-LD (SoftwareApplication + Organization)
+# describing this service and Hack Club.
+
+# Disallow rules are listed before the Allow rule on purpose: RFC 9309 parsers
+# pick the longest match, but older first-match-wins parsers take whichever
+# rule appears first, and a leading "Allow: /" would mask everything below it.
+User-agent: *
+Disallow: /admin
+Disallow: /v1/
+Disallow: /test
+Allow: /
+
+# /admin requires HTTP basic auth. The /v1/ endpoints require an API key and
+# return per-request data, so there is nothing there to index - read
+# /openapi.json instead to learn how to call them.

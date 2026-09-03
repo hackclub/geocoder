@@ -108,6 +108,20 @@ Returns service status for both monitoring and rolling deployments.
 - `degraded` (200): One external API failing but still serving traffic  
 - `unhealthy` (503): Critical failure - remove from load balancer
 
+### Machine-Readable Service Descriptions
+```
+GET /robots.txt                    - Crawl rules
+GET /llms.txt                      - Service summary for LLMs and agents (llmstxt.org)
+GET /openapi.json                  - OpenAPI 3.1 specification of the public API
+```
+No authentication required. The homepage additionally carries JSON-LD
+(`SoftwareApplication` + `Organization`) so agents can parse the service identity
+and Hack Club's contact details without scraping the HTML.
+
+`openapi.json` is the authoritative machine-readable contract: it documents every
+public endpoint, its parameters, response schemas, and error codes. Point API
+clients and code generators at it rather than transcribing the examples above.
+
 ### Admin API Endpoints
 ```
 GET /admin/keys                    - List all API keys

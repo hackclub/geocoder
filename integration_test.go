@@ -948,3 +948,69 @@ func max(a, b int) int {
 	}
 	return b
 }
+
+// Test that the machine-readable service descriptions are wired up the way
+// cmd/server/main.go registers them, and that the /v catch-all does not
+// swallow them.
+func TestIntegration_MachineReadableFiles(t *testing.T) {
+	db := &mockIntegrationDB{}
+	geocodeClient := geocoding.NewClient("")
+	geoipClient := geoip.NewClient("")
+	cacheService := cache.NewService(db, 1000, 1000)
+	handlers := api.NewHandlers(db, geocodeClient, geoipClient, cacheService)
+
+	router := mux.NewRouter()
+	router.Use(middleware.CORS())
+	router.HandleFunc("/robots.txt", handlers.HandleRobotsTxt).Methods("GET", "HEAD")
+	router.HandleFunc("/llms.txt", handlers.HandleLLMsTxt).Methods("GET", "HEAD")
+	router.HandleFunc("/openapi.json", handlers.HandleOpenAPISpec).Methods("GET", "HEAD")
+	router.PathPrefix("/v").HandlerFunc(handlers.HandleUnsupportedVersion)
+
+	tests := []struct {
+		path        string
+		contentType string
+	}{
+		{"/robots.txt", "text/plain; charset=utf-8"},
+		{"/llms.txt", "text/plain; charset=utf-8"},
+		{"/openapi.json", "application/json"},
+	}
+
+	for _, tt := range tests {
+		// Crawlers use both verbs, so both must be served.
+		for _, method := range []string{"GET", "HEAD"} {
+			req := httptest.NewRequest(method, tt.path, nil)
+			w := httptest.NewRecorder()
+			router.ServeHTTP(w, req)
+
+			if w.Code != http.StatusOK {
+				t.Errorf("%s %s: expected status 200, got %d", method, tt.path, w.Code)
+				continue
+			}
+			if ct := w.Header().Get("Content-Type"); ct != tt.contentType {
+				t.Errorf("%s %s: expected Content-Type %q, got %q", method, tt.path, tt.contentType, ct)
+			}
+			if cc := w.Header().Get("Cache-Control"); cc == "" {
+				t.Errorf("%s %s: expected a Cache-Control header", method, tt.path)
+			}
+			if w.Header().Get("Access-Control-Allow-Origin") != "*" {
+				t.Errorf("%s %s: CORS headers not set", method, tt.path)
+			}
+			if method == "GET" && w.Body.Len() == 0 {
+				t.Errorf("GET %s: empty body", tt.path)
+			}
+		}
+	}
+
+	// openapi.json must survive the round trip as parseable JSON.
+	req := httptest.NewRequest("GET", "/openapi.json", nil)
+	w := httptest.NewRecorder()
+	router.ServeHTTP(w, req)
+
+	var spec map[string]interface{}
+	if err := json.Unmarshal(w.Body.Bytes(), &spec); err != nil {
+		t.Fatalf("Served openapi.json is not valid JSON: %v", err)
+	}
+	if _, ok := spec["paths"]; !ok {
+		t.Error("Served openapi.json has no paths object")
+	}
+}
